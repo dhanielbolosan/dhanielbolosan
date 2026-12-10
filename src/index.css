@@ -84,7 +84,7 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  --background: #112447;
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
@@ -122,9 +122,36 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
   }
   html {
     @apply font-sans;
+    color-scheme: dark;
+    background: var(--background);
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 70vmax 55vmax at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      #0e529b 0%,
+      #0d5198 2%,
+      #0c4f95 5.2%,
+      #0b4c91 9%,
+      #0b498b 13.3%,
+      #0b4685 17.9%,
+      #0d407c 22.9%,
+      #0f3a72 28.2%,
+      #113468 33.8%,
+      #132e5f 39.7%,
+      #132b59 45.7%,
+      #132853 52%,
+      #12264e 58.5%,
+      #11254a 65.1%,
+      #112447 72%
+    );
   }
 }
