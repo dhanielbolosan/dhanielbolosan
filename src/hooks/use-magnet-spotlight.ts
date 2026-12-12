@@ -121,8 +121,6 @@ export function useMagnetSpotlight(anchorRef: RefObject<HTMLElement | null>) {
     };
 
     const handlePointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-
       pointer = { x: event.clientX, y: event.clientY };
       startAnimating();
     };
@@ -130,6 +128,10 @@ export function useMagnetSpotlight(anchorRef: RefObject<HTMLElement | null>) {
     const handlePointerLeave = () => {
       pointer = null;
       startAnimating();
+    };
+
+    const handlePointerUp = (event: PointerEvent) => {
+      if (event.pointerType === "touch") handlePointerLeave();
     };
 
     const handleScroll = () => {
@@ -144,16 +146,18 @@ export function useMagnetSpotlight(anchorRef: RefObject<HTMLElement | null>) {
       capture: true,
     });
 
-    const hasFinePointer = matchMedia(
-      "(hover: hover) and (pointer: fine)",
-    ).matches;
     const prefersReducedMotion = matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (hasFinePointer && !prefersReducedMotion) {
+    if (!prefersReducedMotion) {
+      window.addEventListener("pointerdown", handlePointerMove, {
+        passive: true,
+      });
       window.addEventListener("pointermove", handlePointerMove, {
         passive: true,
       });
+      window.addEventListener("pointerup", handlePointerUp);
+      window.addEventListener("pointercancel", handlePointerLeave);
       html.addEventListener("pointerleave", handlePointerLeave);
       window.addEventListener("blur", handlePointerLeave);
     }
@@ -162,7 +166,10 @@ export function useMagnetSpotlight(anchorRef: RefObject<HTMLElement | null>) {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", paintSpotlight);
       window.removeEventListener("scroll", handleScroll, { capture: true });
+      window.removeEventListener("pointerdown", handlePointerMove);
       window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerLeave);
       html.removeEventListener("pointerleave", handlePointerLeave);
       window.removeEventListener("blur", handlePointerLeave);
       html.style.removeProperty("--spotlight-x");

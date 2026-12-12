@@ -1,4 +1,5 @@
 import { sectionTabs } from "@/lib/site";
+import { ProjectsPanel } from "@/components/projects/projects-panel";
 import {
   Tabs,
   TabsContent,
@@ -7,24 +8,47 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs";
 
+const CONTACT_TAB = "Contact";
+
 export function SectionTabs() {
   return (
-    <Tabs defaultValue={sectionTabs[0]} className="mt-8 md:mt-4">
-      <TabsList className="sticky top-0 z-10 -mx-5 gap-2 overflow-x-auto px-5 py-2 backdrop-blur-md [scrollbar-width:none] md:relative md:mx-0 md:gap-6 md:overflow-visible md:border-b-[1.5px] md:border-foreground/20 md:p-0 md:backdrop-blur-none">
+    <>
+      <Tabs defaultValue={sectionTabs[0]} className="mt-8 md:mt-4">
+        <TabsList className="gap-5 border-b md:gap-6">
+          {sectionTabs.map((tabName) => (
+            <TabsTrigger
+              key={tabName}
+              value={tabName}
+              className={tabName === CONTACT_TAB ? "max-md:hidden" : undefined}
+            >
+              {tabName}
+            </TabsTrigger>
+          ))}
+          <TabsIndicator />
+        </TabsList>
         {sectionTabs.map((tabName) => (
-          <TabsTrigger
+          <TabsContent
             key={tabName}
             value={tabName}
-            className="rounded-full px-4 py-2 data-active:bg-foreground data-active:text-background md:rounded-none md:p-0 md:data-active:bg-transparent md:data-active:text-foreground"
+            className={
+              tabName === CONTACT_TAB ? "max-md:hidden md:h-84" : "md:h-84"
+            }
           >
-            {tabName}
-          </TabsTrigger>
+            {tabName === "Projects" && <ProjectsPanel />}
+          </TabsContent>
         ))}
-        <TabsIndicator className="hidden md:block" />
-      </TabsList>
-      {sectionTabs.map((tabName) => (
-        <TabsContent key={tabName} value={tabName} className="md:h-84" />
-      ))}
-    </Tabs>
+      </Tabs>
+      <section
+        aria-labelledby="mobile-contact-heading"
+        className="mt-8 md:hidden"
+      >
+        <h2
+          id="mobile-contact-heading"
+          className="font-heading text-xl font-semibold"
+        >
+          Want to chat?
+        </h2>
+      </section>
+    </>
   );
 }

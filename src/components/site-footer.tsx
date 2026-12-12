@@ -11,7 +11,7 @@ import {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-10 flex flex-col gap-4 border-t border-border pt-6 md:mt-2 md:flex-row md:items-center md:justify-between md:border-0 md:pt-0">
+    <footer className="mt-10 flex flex-col-reverse gap-4 md:mt-2 md:flex-row md:items-center md:justify-between">
       <span className="inline-flex items-center gap-2">
         <IconMapPin className="size-5 text-muted-foreground" />
         {profile.location}
@@ -19,7 +19,7 @@ export function SiteFooter() {
       </span>
       <nav
         aria-label="Links"
-        className="grid grid-cols-2 gap-2 md:flex md:gap-6"
+        className="flex justify-between md:justify-start md:gap-6"
       >
         <FooterLink
           href={contactLinks.email}
