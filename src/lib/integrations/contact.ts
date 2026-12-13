@@ -2,9 +2,9 @@ import * as z from "zod/mini";
 
 // Field messages become the missing-information dialogue in the contact form.
 export const contactErrors = {
-  name: "your name",
-  email: "a\u00a0valid email",
-  message: "a\u00a0longer message",
+  name: "name",
+  email: "email",
+  message: "message",
 };
 
 // Share contact validation between the browser form and server endpoint.
@@ -14,7 +14,7 @@ export const contactSchema = z.object({
     .check(
       z.trim(),
       z.minLength(1, contactErrors.name),
-      z.maxLength(100, "a shorter name"),
+      z.maxLength(100, contactErrors.name),
     ),
   email: z
     .email(contactErrors.email)
@@ -23,8 +23,17 @@ export const contactSchema = z.object({
     .string()
     .check(
       z.minLength(10, contactErrors.message),
-      z.maxLength(5000, "a shorter message"),
+      z.maxLength(5000, contactErrors.message),
     ),
 });
 
 export type ContactFields = z.infer<typeof contactSchema>;
+
+export const formatMissingFields = (missingParts: string[]) => {
+  const joinedParts =
+    missingParts.length < 3
+      ? missingParts.join(" and ")
+      : `${missingParts.slice(0, -1).join(", ")}, and ${missingParts.at(-1)}`;
+
+  return `Please add your ${joinedParts}.`;
+};

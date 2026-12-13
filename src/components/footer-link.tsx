@@ -18,7 +18,7 @@ export function FooterLink({
       href={href}
       target={opensInNewTab ? "_blank" : undefined}
       rel={opensInNewTab ? "noopener" : undefined}
-      className="group link-underline inline-flex items-center gap-2"
+      className="group link-underline inline-flex items-center gap-1"
     >
       <span className="text-muted-foreground transition-colors duration-250 ease-smooth group-hover:text-foreground group-focus-visible:text-foreground [&_svg]:size-5">
         {icon}

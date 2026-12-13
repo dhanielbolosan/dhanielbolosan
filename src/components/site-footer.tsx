@@ -11,10 +11,12 @@ import {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-10 flex flex-col-reverse gap-4 md:mt-2 md:flex-row md:items-center md:justify-between">
+    <footer className="mt-4 flex flex-col-reverse gap-4 md:mt-2 md:flex-row md:items-center md:justify-between">
       <span className="inline-flex items-center gap-2">
-        <IconMapPin className="size-5 text-muted-foreground" />
-        {profile.location}
+        <span className="inline-flex items-center gap-1">
+          <IconMapPin className="size-5 text-muted-foreground" />
+          {profile.location}
+        </span>
         <HawaiiClock />
       </span>
       <nav

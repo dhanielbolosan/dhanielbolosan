@@ -13,7 +13,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "sentinel",
-    name: "SENTINEL Mobile App",
+    name: "SENTINEL Mobile",
     type: "Internship",
     dates: "Jun 2026 - Jul 2026",
     year: "2026",
@@ -34,6 +34,29 @@ export const projects: Project[] = [
       "/projects/sentinel/sentinel4.webp",
     ],
     thumbnail: "/projects/sentinel/thumbnail.webp",
+  },
+  {
+    id: "kopechain",
+    name: "KopeChain",
+    type: "Internship",
+    dates: "Jan 2026 - May 2026",
+    year: "2026",
+    description:
+      "Decentralized supply chain tracker on Base Sepolia Testnet to verify the origin of local Hawaiian coffee, with QR codes, 3D mapping, and NFT minting.",
+    stack: [
+      "Solidity",
+      "Scaffold-ETH 2",
+      "Next.js",
+      "Hardhat",
+      "DaisyUI",
+      "Pinata",
+    ],
+    photos: [
+      "/projects/kopechain/kopechain1.webp",
+      "/projects/kopechain/kopechain2.webp",
+      "/projects/kopechain/kopechain3.webp",
+    ],
+    thumbnail: "/projects/kopechain/thumbnail.webp",
   },
   {
     id: "kumu",
@@ -61,44 +84,6 @@ export const projects: Project[] = [
     thumbnail: "/projects/kumu/thumbnail.webp",
   },
   {
-    id: "kopechain",
-    name: "KopeChain",
-    type: "Internship",
-    dates: "Jan 2026 - May 2026",
-    year: "2026",
-    description:
-      "Decentralized supply chain tracker on Base Sepolia Testnet to verify the origin of local Hawaiian coffee, with QR codes, 3D mapping, and NFT minting.",
-    stack: [
-      "Solidity",
-      "Scaffold-ETH 2",
-      "Next.js",
-      "Hardhat",
-      "DaisyUI",
-      "Pinata",
-    ],
-    photos: [
-      "/projects/kopechain/kopechain1.webp",
-      "/projects/kopechain/kopechain2.webp",
-      "/projects/kopechain/kopechain3.webp",
-    ],
-    thumbnail: "/projects/kopechain/thumbnail.webp",
-  },
-  {
-    id: "legis",
-    name: "Legislative Cloud Platform",
-    type: "Internship",
-    dates: "Aug 2025 - Dec 2025",
-    year: "2025",
-    description:
-      "Backend service powering AI bill summarization and automated notifications for UH staff and officials, helping track legislation that affects the university.",
-    stack: ["Python", "FastAPI", "Google Cloud", "Docker", "Apify", "SMTP"],
-    photos: [
-      "/projects/legislative-cloud-platform/uhgro1.webp",
-      "/projects/legislative-cloud-platform/uhgro2.webp",
-    ],
-    thumbnail: "/projects/legislative-cloud-platform/thumbnail.webp",
-  },
-  {
     id: "venom",
     name: "VENOM-RAG",
     type: "Research",
@@ -112,6 +97,21 @@ export const projects: Project[] = [
       "/projects/venom-rag/venomrag2.webp",
     ],
     thumbnail: "/projects/venom-rag/thumbnail.webp",
+  },
+  {
+    id: "legis",
+    name: "UH Legislative Platform",
+    type: "Internship",
+    dates: "Aug 2025 - Dec 2025",
+    year: "2025",
+    description:
+      "Backend service powering AI bill summarization and automated notifications for UH staff and officials, helping track legislation that affects the university.",
+    stack: ["Python", "FastAPI", "Google Cloud", "Docker", "Apify", "SMTP"],
+    photos: [
+      "/projects/legislative-cloud-platform/uhgro1.webp",
+      "/projects/legislative-cloud-platform/uhgro2.webp",
+    ],
+    thumbnail: "/projects/legislative-cloud-platform/thumbnail.webp",
   },
   {
     id: "pathfinity",

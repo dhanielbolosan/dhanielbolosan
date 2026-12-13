@@ -1,5 +1,7 @@
 export const githubUsername = "dhanielbolosan";
 
+export const turnstileSiteKey = "0x4AAAAAAFKBfMtVDx12B2HO";
+
 export const profile = {
   name: "Dhaniel Bolosan",
   bio: "Aloha! I'm a full-stack software engineer based in Hawaiʻi with a passion for building impactful applications and tools utilizing modern technologies across AI, Cloud, and Web3.",
