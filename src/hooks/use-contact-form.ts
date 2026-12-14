@@ -13,11 +13,11 @@ type SendState = "idle" | "sending" | "sent" | "failed";
 const SENT_MESSAGE_MS = 6000;
 const FIELD_ORDER = ["name", "email", "message"] as const;
 
-const sendStateMessages: Record<SendState, string> = {
-  idle: "",
-  sending: "Sending…",
-  sent: "Message sent, I'll get back to you soon!",
-  failed: "Something went wrong. Try again?",
+type FormResponse = { text: string; isError: boolean };
+
+const sendResponses: Partial<Record<SendState, FormResponse>> = {
+  sent: { text: "Message sent, I'll get back to you soon!", isError: false },
+  failed: { text: "Something went wrong. Try again?", isError: true },
 };
 
 export function useContactForm() {
@@ -41,12 +41,12 @@ export function useContactForm() {
     setSendState("sending");
 
     try {
-      const response = await fetch("/api/contact", {
+      const apiResponse = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...fields, token: readToken() }),
       });
-      if (!response.ok) throw new Error("Contact request failed");
+      if (!apiResponse.ok) throw new Error("Contact request failed");
 
       form.reset();
       setSendState("sent");
@@ -63,19 +63,15 @@ export function useContactForm() {
 
     return fieldMessage ? [fieldMessage] : [];
   });
-  const hasMissingFields = missingParts.length > 0;
-  const statusMessage = hasMissingFields
-    ? formatMissingFields(missingParts)
-    : sendStateMessages[sendState];
-  const statusTone =
-    hasMissingFields || sendState === "failed" ? "error" : sendState;
+  const response: FormResponse | undefined = missingParts.length
+    ? { text: formatMissingFields(missingParts), isError: true }
+    : sendResponses[sendState];
 
   return {
     form,
     handleSubmit: form.handleSubmit(sendMessage, () => setSendState("idle")),
     isSubmitting,
-    statusMessage,
-    statusTone,
+    response,
     isChallengeShown,
     turnstileRef: containerRef,
   };

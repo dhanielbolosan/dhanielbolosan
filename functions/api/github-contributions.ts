@@ -1,9 +1,10 @@
-import { githubUsername } from "../../src/lib/site";
 import {
   isCalendarDate,
   getRangeFromDates,
   getContributionRange,
 } from "../lib/github-dates";
+
+const GITHUB_USERNAME = "dhanielbolosan";
 
 interface Env {
   GITHUB_TOKEN: string;
@@ -72,7 +73,7 @@ export const onRequestGet: PagesFunction<Env> = async ({
     requestedRange === "current-year" ? "current-year" : "rolling-year";
 
   // Spend the private token on the site owner only.
-  if (username.toLowerCase() !== githubUsername) {
+  if (username.toLowerCase() !== GITHUB_USERNAME) {
     return json({ error: "Only this site's GitHub account is served." }, 400);
   }
 
@@ -101,7 +102,7 @@ export const onRequestGet: PagesFunction<Env> = async ({
       ? getRangeFromDates(customFrom, customTo, new Date())
       : getContributionRange(rangePreset);
   const cacheKey = new Request(
-    `${new URL(request.url).origin}/api/github-contributions?${new URLSearchParams({ username: githubUsername, from: range.from, to: range.to })}`,
+    `${new URL(request.url).origin}/api/github-contributions?${new URLSearchParams({ username: GITHUB_USERNAME, from: range.from, to: range.to })}`,
   );
   const cachedResponse = await caches.default.match(cacheKey);
   if (cachedResponse) return cachedResponse;
@@ -120,7 +121,7 @@ export const onRequestGet: PagesFunction<Env> = async ({
         query: contributionQuery,
         variables: {
           from: range.queryFrom,
-          login: githubUsername,
+          login: GITHUB_USERNAME,
           to: range.queryTo,
         },
       }),
@@ -145,7 +146,7 @@ export const onRequestGet: PagesFunction<Env> = async ({
           to: range.to,
         },
       },
-      username: githubUsername,
+      username: GITHUB_USERNAME,
     });
 
     // Write the cache in the background without delaying the response.

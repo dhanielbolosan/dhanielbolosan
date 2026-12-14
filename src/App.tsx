@@ -1,18 +1,15 @@
 import { useRef } from "react";
-import { useMagnetSpotlight } from "@/hooks/use-magnet-spotlight";
-import { Hero } from "@/components/hero";
+import { usePhotoSpotlight } from "@/hooks/use-photo-spotlight";
+import { Profile } from "@/components/profile";
 import { SectionTabs } from "@/components/section-tabs";
-import { SiteFooter } from "@/components/site-footer";
 
 function App() {
-  const spotlightAnchorRef = useRef<HTMLDivElement>(null);
-  useMagnetSpotlight(spotlightAnchorRef);
+  const photoRef = useRef<HTMLDivElement>(null);
+  usePhotoSpotlight(photoRef);
 
   return (
-    <main className="mx-auto flex min-h-dvh flex-col p-5 md:w-[min(64rem,88vw)] md:justify-center md:px-0 md:py-10">
-      <Hero photoRef={spotlightAnchorRef} />
-      <SectionTabs />
-      <SiteFooter />
+    <main className="lg:grid lg:min-h-dvh lg:place-items-center lg:py-6">
+      <SectionTabs profile={<Profile photoRef={photoRef} />} />
     </main>
   );
 }

@@ -10,7 +10,7 @@ export function ProjectList({
   onOpenProject,
 }: ProjectListProps) {
   return (
-    <ul className="group/list">
+    <ul className="group/list -mx-2 grid gap-2">
       {projects.map((project) => (
         <li key={project.id}>
           <button
@@ -19,21 +19,21 @@ export function ProjectList({
             onClick={() => onOpenProject(project)}
             onMouseEnter={() => onHoverProject(project)}
             onMouseLeave={() => onHoverProject(null)}
-            className="group/item grid w-full cursor-pointer grid-cols-[56px_1fr] grid-rows-2 items-center gap-x-4 border-b py-3 text-left transition-opacity duration-250 ease-smooth focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:h-14 md:grid-cols-[40px_1.5fr_1fr_4rem] md:grid-rows-1 md:py-0 group-hover/list:opacity-40 hover:opacity-100!"
+            className="grid w-full cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-4 rounded-xl p-2 text-left transition-[opacity,background-color] duration-300 ease-smooth group-hover/list:opacity-40 hover:bg-card/70 hover:opacity-100! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <img
               src={project.thumbnail}
               alt=""
               loading="lazy"
-              className="row-span-2 size-14 rounded-sm object-cover ring-1 ring-border md:row-span-1 md:size-10"
+              className="h-12 w-20 rounded-lg bg-card object-cover"
             />
-            <span className="self-end font-medium md:self-auto md:font-normal group-hover/item:text-chrome">
-              {project.name}
+            <span>
+              <span className="block font-medium">{project.name}</span>
+              <span className="block text-muted-foreground">
+                {project.type}
+              </span>
             </span>
-            <span className="self-start text-muted-foreground md:self-auto">
-              {project.type}
-            </span>
-            <span className="hidden text-right text-muted-foreground tabular-nums md:block">
+            <span className="text-sm text-muted-foreground tabular-nums">
               {project.year}
             </span>
           </button>

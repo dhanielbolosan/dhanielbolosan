@@ -1,110 +1,117 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useContactForm } from "@/hooks/use-contact-form";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { IconLoader, IconSend } from "@tabler/icons-react";
 
 const fieldClassName =
-  "w-full min-w-0 rounded-lg border border-foreground/12 bg-foreground/5 px-3 transition-colors outline-none placeholder:text-muted-foreground/60 focus:border-foreground/40 focus:bg-foreground/8 aria-invalid:border-destructive";
+  "w-full min-w-0 rounded-lg border border-border bg-card/60 px-4 transition-colors duration-300 ease-smooth outline-none placeholder:text-muted-foreground/60 focus:border-muted-foreground aria-invalid:border-destructive";
 
-const labelClassName = "text-muted-foreground max-md:not-first:mt-2 md:pt-2";
-
-const statusToneClassNames: Record<string, string> = {
-  error: "text-destructive",
-  sent: "text-success",
-  sending: "text-muted-foreground",
-  idle: "text-muted-foreground",
-};
-
-export function ContactForm() {
+export function ContactForm({ children }: { children: ReactNode }) {
   const {
     form,
     handleSubmit,
     isSubmitting,
-    statusMessage,
-    statusTone,
+    response,
     isChallengeShown,
     turnstileRef,
   } = useContactForm();
   const { errors } = form.formState;
-  const [shownStatus, setShownStatus] = useState({
-    message: statusMessage,
-    tone: statusTone,
-  });
+  const [displayedResponse, setDisplayedResponse] = useState(response);
 
-  if (statusMessage && statusMessage !== shownStatus.message)
-    setShownStatus({ message: statusMessage, tone: statusTone });
+  if (response && response.text !== displayedResponse?.text)
+    setDisplayedResponse(response);
 
   return (
-    <form
-      noValidate
-      onSubmit={handleSubmit}
-      className="grid gap-x-4 gap-y-1 md:h-full md:w-1/2 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[auto_auto_1fr] md:gap-y-2"
-    >
-      <label htmlFor="contact-name" className={labelClassName}>
-        Name
-      </label>
-      <input
-        id="contact-name"
-        autoComplete="name"
-        placeholder="Your Name"
-        aria-invalid={Boolean(errors.name)}
-        className={cn("h-10", fieldClassName)}
-        {...form.register("name")}
-      />
-      <label htmlFor="contact-email" className={labelClassName}>
-        Email
-      </label>
-      <input
-        id="contact-email"
-        type="email"
-        autoComplete="email"
-        spellCheck={false}
-        placeholder="example@gmail.com"
-        aria-invalid={Boolean(errors.email)}
-        className={cn("h-10", fieldClassName)}
-        {...form.register("email")}
-      />
-      <label htmlFor="contact-message" className={labelClassName}>
-        Message
-      </label>
-      <textarea
-        id="contact-message"
-        placeholder="Enter your message here"
-        aria-invalid={Boolean(errors.message)}
-        className={cn(
-          "h-32 resize-none py-2 md:h-full md:min-h-24",
-          fieldClassName,
-        )}
-        {...form.register("message")}
-      />
-      <div
-        ref={turnstileRef}
-        data-shown={isChallengeShown || undefined}
-        className="max-md:mt-2 md:col-start-2 not-data-shown:absolute not-data-shown:size-0 not-data-shown:overflow-hidden [&_iframe]:block"
-      />
-      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 md:col-start-2 md:mt-0 md:flex-nowrap">
+    <>
+      <form
+        noValidate
+        onSubmit={handleSubmit}
+        className="grid grid-cols-2 gap-4"
+      >
+        <label htmlFor="contact-name" className="sr-only">
+          Name
+        </label>
+        <input
+          id="contact-name"
+          autoComplete="name"
+          placeholder="Name"
+          aria-invalid={Boolean(errors.name)}
+          className={cn("h-10", fieldClassName)}
+          {...form.register("name")}
+        />
+        <label htmlFor="contact-email" className="sr-only">
+          Email
+        </label>
+        <input
+          id="contact-email"
+          type="email"
+          autoComplete="email"
+          spellCheck={false}
+          placeholder="Email"
+          aria-invalid={Boolean(errors.email)}
+          className={cn("h-10", fieldClassName)}
+          {...form.register("email")}
+        />
+        <label htmlFor="contact-message" className="sr-only">
+          Message
+        </label>
+        <textarea
+          id="contact-message"
+          placeholder="Enter Your Message"
+          aria-invalid={Boolean(errors.message)}
+          className={cn(
+            "col-span-full h-32 resize-none py-2 lg:h-24",
+            fieldClassName,
+          )}
+          {...form.register("message")}
+        />
+        <div
+          ref={turnstileRef}
+          data-shown={isChallengeShown || undefined}
+          className="col-span-full leading-0 not-data-shown:absolute not-data-shown:size-0 not-data-shown:overflow-hidden"
+        />
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="h-10 px-4 text-base"
+          aria-live="polite"
+          className="col-span-full h-10 gap-1 bg-foreground text-base text-background hover:bg-foreground/80"
         >
-          Send message
+          {isSubmitting ? (
+            <IconLoader aria-hidden="true" className="animate-spin" />
+          ) : (
+            <IconSend aria-hidden="true" />
+          )}
+          {isSubmitting ? "Sending..." : "Send"}
         </Button>
+        <p role="status" className="sr-only">
+          {response?.text}
+        </p>
+      </form>
+      <div
+        aria-hidden="true"
+        data-shown={response ? true : undefined}
+        className="group grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-smooth data-shown:grid-rows-[1fr] motion-reduce:transition-none"
+      >
         <p
-          key={shownStatus.message}
-          aria-hidden="true"
-          data-hidden={!statusMessage || undefined}
           className={cn(
-            "basis-full transition-opacity empty:hidden duration-250 ease-smooth animate-in fade-in data-hidden:opacity-0 md:basis-auto md:whitespace-nowrap",
-            statusToneClassNames[shownStatus.tone],
+            "min-h-0 opacity-0 transition-opacity duration-300 ease-smooth group-data-shown:opacity-100 motion-reduce:transition-none",
+            displayedResponse?.isError ? "text-destructive" : "text-success",
           )}
         >
-          {shownStatus.message}
-        </p>
-        <p role="status" className="sr-only">
-          {statusMessage}
+          <span className="block pt-4">{displayedResponse?.text}</span>
         </p>
       </div>
-    </form>
+      {children}
+      <div
+        aria-hidden="true"
+        data-shown={response ? true : undefined}
+        className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-smooth data-shown:grid-rows-[0fr] max-lg:hidden motion-reduce:transition-none"
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="h-10" />
+        </div>
+      </div>
+    </>
   );
 }

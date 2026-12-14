@@ -98,8 +98,8 @@
     opacity: 0;
     scale: 0 1;
     transition:
-      scale 250ms var(--ease-smooth),
-      opacity 250ms var(--ease-smooth);
+      scale 300ms var(--ease-smooth),
+      opacity 300ms var(--ease-smooth);
   }
 
   &:focus-visible::after {

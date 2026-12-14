@@ -22,7 +22,7 @@ export const contactSchema = z.object({
   message: z
     .string()
     .check(
-      z.minLength(10, contactErrors.message),
+      z.minLength(5, contactErrors.message),
       z.maxLength(5000, contactErrors.message),
     ),
 });
@@ -35,5 +35,5 @@ export const formatMissingFields = (missingParts: string[]) => {
       ? missingParts.join(" and ")
       : `${missingParts.slice(0, -1).join(", ")}, and ${missingParts.at(-1)}`;
 
-  return `Please add your ${joinedParts}.`;
+  return `Hold on, I still need ${joinedParts}!`;
 };

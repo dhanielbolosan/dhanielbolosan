@@ -1,4 +1,4 @@
-import { githubUsername } from "../../src/lib/site";
+const GITHUB_USERNAME = "dhanielbolosan";
 
 interface Env {
   GITHUB_TOKEN: string;
@@ -32,7 +32,7 @@ export const onRequestGet: PagesFunction<Env> = async ({
 
   try {
     const response = await fetch(
-      `https://api.github.com/users/${githubUsername}/events/public?per_page=30`,
+      `https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=30`,
       {
         headers: {
           Accept: "application/vnd.github+json",

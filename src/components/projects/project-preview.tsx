@@ -17,7 +17,7 @@ export function ProjectPreview({ project, isVisible }: ProjectPreviewProps) {
       ref={previewRef}
       aria-hidden="true"
       data-visible={isVisible || undefined}
-      className="pointer-events-none fixed top-0 left-0 z-40 w-80 scale-97 overflow-hidden rounded-lg bg-card opacity-0 shadow-floating outline outline-border -outline-offset-1 transition-[opacity,scale] duration-250 ease-smooth data-visible:scale-100 data-visible:opacity-100 pointer-coarse:hidden"
+      className="pointer-events-none fixed top-0 left-0 z-40 w-80 scale-97 overflow-hidden rounded-lg bg-card opacity-0 shadow-floating outline outline-border -outline-offset-1 transition-[opacity,scale] duration-300 ease-smooth data-visible:scale-100 data-visible:opacity-100 pointer-coarse:hidden"
     >
       {project && (
         <>

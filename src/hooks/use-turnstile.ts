@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { turnstileSiteKey } from "@/lib/site";
 
 type Turnstile = {
   render: (element: HTMLElement, options: Record<string, unknown>) => string;
@@ -17,6 +16,8 @@ declare global {
 const TURNSTILE_SCRIPT_URL =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 const TURNSTILE_MIN_WIDTH_PX = 300;
+const TURNSTILE_SITE_KEY =
+  import.meta.env.VITE_TURNSTILE_SITE_KEY ?? "0x4AAAAAAFKBfMtVDx12B2HO";
 
 let turnstileLoading: Promise<Turnstile> | undefined;
 
@@ -56,7 +57,7 @@ export function useTurnstile() {
           Math.min(1, messageBoxWidth / TURNSTILE_MIN_WIDTH_PX),
         );
         widgetIdRef.current = turnstile.render(container, {
-          sitekey: turnstileSiteKey,
+          sitekey: TURNSTILE_SITE_KEY,
           appearance: "interaction-only",
           theme: "dark",
           size: "flexible",
