@@ -22,9 +22,10 @@ export function ProjectPreview({ project, isVisible }: ProjectPreviewProps) {
       {project && (
         <>
           <PhotoFrame src={project.photos[0]} alt="" />
-          <p className="px-3 py-2 text-muted-foreground">
-            {project.description}
-          </p>
+          <div className="grid gap-1 px-3 py-2 text-muted-foreground">
+            <p className="text-sm tabular-nums">{project.dates}</p>
+            <p>{project.description}</p>
+          </div>
         </>
       )}
     </div>

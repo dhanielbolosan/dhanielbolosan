@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Project } from "@/components/projects/projects.data";
 import { PhotoFrame } from "@/components/projects/photo-frame";
-import { Badge } from "@/components/ui/badge";
+import { StackLogo } from "@/components/projects/stack-logo";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -123,17 +123,14 @@ function ProjectDetails({ project }: { project: Project }) {
         <DialogDescription className="text-base text-foreground">
           {project.description}
         </DialogDescription>
-        <div className="mt-2 flex flex-wrap gap-1">
-          {project.stack.map((technology) => (
-            <Badge
-              key={technology}
-              variant="secondary"
-              className="h-7 bg-foreground/10 px-2 text-sm font-normal text-foreground"
-            >
-              {technology}
-            </Badge>
+        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-muted-foreground">
+          {project.stack.map((stackIcon) => (
+            <li key={stackIcon.slug} className="inline-flex items-center gap-1">
+              <StackLogo stackIcon={stackIcon} />
+              {stackIcon.title}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </div>
   );

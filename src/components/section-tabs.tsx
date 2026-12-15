@@ -7,7 +7,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 const PROFILE_TAB = "Profile";
 const PROJECTS_TAB = "Projects";
 const EMPTY_TABS = ["Experience", "Education", "Skills"];
-const ALL_TABS = [PROFILE_TAB, PROJECTS_TAB, ...EMPTY_TABS];
+const ALL_TABS = [
+  PROFILE_TAB,
+  "Experience",
+  "Education",
+  PROJECTS_TAB,
+  "Skills",
+];
 const STACKED_QUERY = "(width < 64rem)";
 const SWIPE_DISTANCE_PX = 48;
 const HORIZONTAL_SWIPE_RATIO = 1.5;
@@ -69,6 +75,9 @@ export function SectionTabs({ profile }: { profile: ReactNode }) {
               tabName === PROFILE_TAB && "lg:hidden",
             )}
           >
+            <span aria-hidden className="text-lg lg:text-2xl">
+              {"\u200b"}
+            </span>
             {tabName}
           </TabsTrigger>
         ))}
