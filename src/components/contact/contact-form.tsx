@@ -1,13 +1,13 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { useContactForm } from "@/hooks/use-contact-form";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { IconLoader, IconSend } from "@tabler/icons-react";
 
 const fieldClassName =
-  "w-full min-w-0 rounded-lg border border-border bg-card/60 px-4 transition-colors duration-300 ease-smooth outline-none placeholder:text-muted-foreground/60 focus:border-muted-foreground aria-invalid:border-destructive";
+  "w-full min-w-0 rounded-lg border border-border bg-card px-4 transition-colors duration-300 ease-smooth outline-none placeholder:text-muted-foreground/60 focus:border-muted-foreground aria-invalid:border-destructive";
 
-export function ContactForm({ children }: { children: ReactNode }) {
+export function ContactForm() {
   const {
     form,
     handleSubmit,
@@ -58,7 +58,7 @@ export function ContactForm({ children }: { children: ReactNode }) {
         </label>
         <textarea
           id="contact-message"
-          placeholder="Enter Your Message"
+          placeholder="Enter your message"
           aria-invalid={Boolean(errors.message)}
           className={cn(
             "col-span-full h-32 resize-none py-2 lg:h-24",
@@ -101,16 +101,6 @@ export function ContactForm({ children }: { children: ReactNode }) {
         >
           <span className="block pt-4">{displayedResponse?.text}</span>
         </p>
-      </div>
-      {children}
-      <div
-        aria-hidden="true"
-        data-shown={response ? true : undefined}
-        className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-smooth data-shown:grid-rows-[0fr] max-lg:hidden motion-reduce:transition-none"
-      >
-        <div className="min-h-0 overflow-hidden">
-          <div className="h-10" />
-        </div>
       </div>
     </>
   );

@@ -31,7 +31,7 @@ export function ProfileLinks() {
   return (
     <nav
       aria-label="Links"
-      className="mt-4 flex justify-between gap-2 lg:justify-start lg:gap-6"
+      className="mt-4 flex justify-between gap-2 text-sm sm:flex-wrap sm:justify-start sm:gap-x-4 sm:gap-y-2"
     >
       {profileLinks.map(({ label, href, Icon, opensInNewTab }) => (
         <a
@@ -39,13 +39,12 @@ export function ProfileLinks() {
           href={href}
           target={opensInNewTab ? "_blank" : undefined}
           rel={opensInNewTab ? "noopener" : undefined}
-          className="group link-underline inline-flex items-center gap-1"
+          className="group -my-3 py-3 text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none lg:my-0 lg:py-0"
         >
-          <Icon
-            aria-hidden="true"
-            className="size-5 text-muted-foreground transition-colors duration-300 ease-smooth group-hover:text-foreground group-focus-visible:text-foreground"
-          />
-          {label}
+          <span className="inline-flex items-center gap-1 border-b border-transparent group-hover:border-current">
+            <Icon aria-hidden="true" className="size-4" />
+            {label}
+          </span>
         </a>
       ))}
     </nav>
