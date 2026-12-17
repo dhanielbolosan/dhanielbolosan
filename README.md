@@ -12,8 +12,8 @@
 ⠀⠈⢻⣿⢿⣿⢟⢵⢽⣵⢴⣄⢁⣄⠀⢴⢝⠕⠕⠅⠁⠠⠋⠀⠀⠀⠀
 ⠀⠀⠀⣿⢿⣽⢿⢽⠝⢿⢛⣝⢉⣉⠑⠕⠝⠅⠁⠄⠀⠄⠀⠀⠀⠀⠀   Languages   Python, TypeScript, Java
 ⠀⠀⠀⠙⣿⣽⢟⢅⢽⣿⢿⠿⠿⢿⠝⠅⠅⠁⠁⠀⠐⠁⠀⠀⠀⠀⠀   Frameworks  Next.js, FastAPI, Tailwind CSS
-⠀⠀⠀⠀⠈⢿⢿⢵⢽⣽⢝⢥⢅⢅⠅⠅⠁⠄⠁⠔⠀⠀⠀⠀⠀⠀⠀   Libraries   React, LangChain, Prisma
-⠀⠀⠀⠀⠀⠼⠿⢿⣿⢽⢝⢕⠕⠅⠁⠄⠁⠄⠁⠀⠀⠀⠀⠀⠀⠀⠀   Tools       Docker, Google Cloud, Claude Code
+⠀⠀⠀⠀⠈⢿⢿⢵⢽⣽⢝⢥⢅⢅⠅⠅⠁⠄⠁⠔⠀⠀⠀⠀⠀⠀⠀   Libraries   React, LangChain, TanStack Query
+⠀⠀⠀⠀⠀⠼⠿⢿⣿⢽⢝⢕⠕⠅⠁⠄⠁⠄⠁⠀⠀⠀⠀⠀⠀⠀⠀   Tools       Docker, AWS, Google Cloud
 ⠀⠀⠀⠀⠀⠀⠙⢲⣍⣑⠝⢕⢕⢅⠅⠀⢁⠔⠁⠀⠀⠀⠀⠀⠀⠀⠀   Databases   PostgreSQL, Redis, SQLite
 ```
 
