@@ -10,5 +10,10 @@
     {
       "path": "./functions/tsconfig.json"
     }
-  ]
+  ],
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
 }

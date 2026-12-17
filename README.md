@@ -17,4 +17,4 @@
 ⠀⠀⠀⠀⠀⠀⠙⢲⣍⣑⠝⢕⢕⢅⠅⠀⢁⠔⠁⠀⠀⠀⠀⠀⠀⠀⠀   Databases   PostgreSQL, Redis, SQLite
 ```
 
-https://dhanielbolosan.pages.dev | https://linkedin.com/in/dhaniel-bolosan
+https://dhanielbolosan.com | https://linkedin.com/in/dhaniel-bolosan
