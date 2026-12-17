@@ -7,7 +7,7 @@ export const experience: TimelineEntry[] = [
     detail: "Software Engineer Intern",
     dates: "Jan 2026 - Present",
     description:
-      "Developed a decentralized supply chain tracker on Base Sepolia Testnet using Solidity smart contracts to verify the origin of local Hawaiian coffee products.",
+      "Deployed web3 apps for tracing the origin of local Hawaiian coffee and running an internal rewards system. Currently building Airtable automations for internal workflows.",
   },
   {
     id: "black-sand-solutions",
@@ -15,15 +15,15 @@ export const experience: TimelineEntry[] = [
     detail: "Software Engineer Intern",
     dates: "Jun 2026 - Jul 2026",
     description:
-      "Engineered a geospatial intelligence dashboard and backend data pipeline to query and render live data streams across desktop and mobile platforms.",
+      "Developed desktop and mobile interfaces for a geospatial dashboard, with data pipelines that display live data, plus interactive defense simulations.",
   },
   {
     id: "penn-state",
     title: "Penn State University",
-    detail: "AI Cybersecurity Trainee",
+    detail: "AI Cybersecurity Program Participant",
     dates: "May 2026",
     description:
-      "Participated in an NSF-funded intensive AI security training program in collaboration with Penn State and NC State University.",
+      "Completed an NSF-funded AI security program with Penn State and NC State, testing prompt injection and jailbreak attacks on LLMs.",
   },
   {
     id: "niwc",
@@ -31,7 +31,7 @@ export const experience: TimelineEntry[] = [
     detail: "Undergraduate AI Security Researcher",
     dates: "Jan 2026 - May 2026",
     description:
-      "Investigated RAG model vulnerabilities in partnership with NIWC by designing methods to evaluate data retrieval integrity.",
+      "Researched and built attacks on RAG systems, including hidden text in documents and vector manipulation, and presented findings in a paper and poster.",
   },
   {
     id: "uh-government-relations",
@@ -39,7 +39,7 @@ export const experience: TimelineEntry[] = [
     detail: "Software Engineer Intern",
     dates: "Aug 2025 - Dec 2025",
     description:
-      "Designed and deployed a cost-efficient FastAPI backend on Google Cloud, powering an AI bill summarization tool and automated daily notification system serving UH staff and officials.",
+      "Designed a FastAPI backend on Google Cloud that summarizes bills with AI and sends UH staff daily legislation alerts.",
   },
   {
     id: "uh-teaching-assistant",
@@ -47,6 +47,6 @@ export const experience: TimelineEntry[] = [
     detail: "Undergraduate Teaching Assistant",
     dates: "Aug 2025 - Dec 2025",
     description:
-      "Supported weekly ICS 211 lab sessions, guiding students through code debugging and reinforcing foundational programming concepts.",
+      "Assisted weekly ICS 211 labs, helping students debug code, learn programming basics, and prep for finals.",
   },
 ];
