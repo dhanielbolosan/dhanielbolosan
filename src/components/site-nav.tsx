@@ -3,8 +3,8 @@ import { useCurrentSection } from "@/hooks/use-current-section";
 const sections = [
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
-  { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
 ];
 

@@ -154,7 +154,7 @@ export const projects: Project[] = [
   },
   {
     id: "legis",
-    name: "UH Legislative Platform",
+    name: "Legislative Platform",
     type: "Internship",
     dates: "Aug 2025 - Dec 2025",
     year: "2025",

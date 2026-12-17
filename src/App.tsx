@@ -20,11 +20,11 @@ function App() {
         <PageSection id="education" title="Education">
           <StaticTimeline entries={education} />
         </PageSection>
-        <PageSection id="projects" title="Projects">
-          <ProjectsPanel />
-        </PageSection>
         <PageSection id="skills" title="Skills">
           <Skills />
+        </PageSection>
+        <PageSection id="projects" title="Projects">
+          <ProjectsPanel />
         </PageSection>
         <PageSection id="contact" title="Want to chat?">
           <ContactForm />

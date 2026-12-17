@@ -1,21 +1,41 @@
-import { skillGroups } from "@/components/skills.data";
+import type { StackIcon } from "@/components/projects/projects.data";
 import { StackLogo } from "@/components/projects/stack-logo";
+import { skillGroups } from "@/components/skills.data";
+
+const allSkills = skillGroups.flatMap((skillGroup) => skillGroup.skills);
+const ROW_COUNT = 3;
+const skillsPerRow = Math.ceil(allSkills.length / ROW_COUNT);
+const skillRows = Array.from({ length: ROW_COUNT }, (_emptySlot, rowIndex) =>
+  allSkills.slice(rowIndex * skillsPerRow, (rowIndex + 1) * skillsPerRow),
+);
+
+function SkillItem({ skill, isCopy }: { skill: StackIcon; isCopy: boolean }) {
+  return (
+    <li
+      aria-hidden={isCopy || undefined}
+      className={`mr-6 inline-flex items-center gap-1 whitespace-nowrap ${isCopy ? "motion-reduce:hidden" : ""}`}
+    >
+      <StackLogo stackIcon={skill} />
+      {skill.title}
+    </li>
+  );
+}
 
 export function Skills() {
   return (
-    <div className="grid gap-4">
-      {skillGroups.map((skillGroup) => (
-        <div key={skillGroup.label} className="grid gap-2">
-          <h3 className="text-sm text-muted-foreground">{skillGroup.label}</h3>
-          <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-            {skillGroup.skills.map((skill) => (
-              <li key={skill.slug} className="inline-flex items-center gap-1">
-                <StackLogo stackIcon={skill} />
-                {skill.title}
-              </li>
-            ))}
-          </ul>
-        </div>
+    <div className="group grid gap-2 overflow-hidden text-sm mask-x-from-90% motion-reduce:mask-none">
+      {skillRows.map((skills, rowIndex) => (
+        <ul
+          key={rowIndex}
+          className={`flex w-max group-hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:gap-y-2 ${rowIndex % 2 === 1 ? "animate-marquee-reverse" : "animate-marquee"}`}
+        >
+          {skills.map((skill) => (
+            <SkillItem key={skill.slug} skill={skill} isCopy={false} />
+          ))}
+          {skills.map((skill) => (
+            <SkillItem key={`${skill.slug}-copy`} skill={skill} isCopy />
+          ))}
+        </ul>
       ))}
     </div>
   );
