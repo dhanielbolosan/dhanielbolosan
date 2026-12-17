@@ -1,12 +1,12 @@
 import { ContactForm } from "@/components/contact/contact-form";
-import { education } from "@/components/education.data";
-import { experience } from "@/components/experience.data";
-import { Hero } from "@/components/hero";
+import { Hero } from "@/components/hero/hero";
 import { PageSection } from "@/components/page-section";
 import { ProjectsPanel } from "@/components/projects/projects-panel";
 import { SiteNav } from "@/components/site-nav";
-import { Skills } from "@/components/skills";
-import { StaticTimeline, Timeline } from "@/components/timeline";
+import { Skills } from "@/components/skills/skills";
+import { education } from "@/components/timeline/education.data";
+import { experience } from "@/components/timeline/experience.data";
+import { StaticTimeline, Timeline } from "@/components/timeline/timeline";
 
 function App() {
   return (

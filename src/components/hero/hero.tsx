@@ -1,4 +1,4 @@
-import { ProfileLinks } from "@/components/profile-links";
+import { ProfileLinks } from "@/components/hero/profile-links";
 
 export function Hero() {
   return (

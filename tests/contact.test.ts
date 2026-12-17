@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import {
   contactSchema,
   formatMissingFields,
-} from "../src/lib/integrations/contact";
+} from "../src/lib/contact";
 
 test("contact schema accepts a valid message", () => {
   const fields = {

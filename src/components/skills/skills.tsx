@@ -1,6 +1,6 @@
 import type { StackIcon } from "@/components/projects/projects.data";
 import { StackLogo } from "@/components/projects/stack-logo";
-import { skillGroups } from "@/components/skills.data";
+import { skillGroups } from "@/components/skills/skills.data";
 
 const allSkills = skillGroups.flatMap((skillGroup) => skillGroup.skills);
 const ROW_COUNT = 3;

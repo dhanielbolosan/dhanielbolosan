@@ -1,4 +1,4 @@
-import type { TimelineEntry } from "@/components/timeline";
+import type { TimelineEntry } from "@/components/timeline/timeline";
 
 export const experience: TimelineEntry[] = [
   {

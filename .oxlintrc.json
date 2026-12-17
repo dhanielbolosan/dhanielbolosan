@@ -1,6 +1,6 @@
 {
   "plugins": ["react", "typescript", "oxc"],
-  "ignorePatterns": ["archive/**", "dist/**", ".claude/**"],
+  "ignorePatterns": ["dist/**", ".claude/**"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/only-export-components": ["warn", { "allowConstantExport": true }]

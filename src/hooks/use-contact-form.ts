@@ -6,7 +6,7 @@ import {
   contactSchema,
   formatMissingFields,
   type ContactFields,
-} from "@/lib/integrations/contact";
+} from "@/lib/contact";
 
 type SendState = "idle" | "sending" | "sent" | "failed";
 
