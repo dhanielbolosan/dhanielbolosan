@@ -20,14 +20,13 @@ export function SiteNav() {
         aria-label="Dhaniel Bolosan, back to top"
         className="font-heading font-semibold tracking-tight"
       >
-        <span className="sm:hidden">DB</span>
-        <span className="max-sm:hidden">Dhaniel Bolosan</span>
+        Dhaniel Bolosan
       </a>
       <nav
         aria-label="Sections"
         className="order-last w-full sm:order-none sm:w-auto sm:flex-1"
       >
-        <ul className="flex justify-between gap-3 text-sm sm:justify-start sm:gap-6 lg:flex-col lg:gap-2">
+        <ul className="flex justify-between gap-2 text-sm sm:justify-start sm:gap-6 lg:flex-col lg:gap-2">
           {sections.map((section) => {
             const isCurrent = section.id === currentSectionId;
 

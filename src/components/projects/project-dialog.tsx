@@ -31,7 +31,7 @@ export function ProjectDialog({
       <DialogContent
         showCloseButton={false}
         onClick={(event) => event.target === event.currentTarget && onClose()}
-        className="inset-0 max-w-none translate-none grid-rows-1 place-items-center gap-0 rounded-none bg-transparent p-4 text-base ring-0 sm:max-w-none sm:p-6"
+        className="inset-x-0 top-0 h-dvh max-w-none translate-none grid-rows-1 place-items-center gap-0 rounded-none bg-transparent p-4 text-base ring-0 sm:max-w-none sm:p-6"
       >
         {project && <ProjectDetails key={project.id} project={project} />}
         <DialogClose
