@@ -7,7 +7,7 @@ export const experience: TimelineEntry[] = [
     detail: "Software Engineer Intern",
     dates: "Jan 2026 - Present",
     description:
-      "Deployed web3 apps for tracing the origin of local Hawaiian coffee and running an internal rewards system. Currently building Airtable automations for internal workflows.",
+      "Deployed web3 apps for tracking the origin of local Hawaiian coffee and running an internal rewards system. Currently building Airtable automations to streamline nonprofit workflows.",
   },
   {
     id: "black-sand-solutions",
@@ -20,7 +20,7 @@ export const experience: TimelineEntry[] = [
   {
     id: "penn-state",
     title: "Penn State University",
-    detail: "AI Cybersecurity Program Participant",
+    detail: "AI Cybersecurity Research Trainee",
     dates: "May 2026",
     description:
       "Completed an NSF-funded AI security program with Penn State and NC State, testing prompt injection and jailbreak attacks on LLMs.",

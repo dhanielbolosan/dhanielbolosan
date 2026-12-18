@@ -40,7 +40,7 @@ export function ProjectDialog({
               variant="ghost"
               size="icon"
               className={cn(
-                "fixed top-4 right-4 sm:top-6 sm:right-6",
+                "fixed top-4 right-4 bg-background sm:top-6 sm:right-6",
                 iconButtonClassName,
               )}
             />
